@@ -1,0 +1,21 @@
+
+# Dependencies and generated files
+node_modules/
+dist/
+
+# Private configuration and credentials
+.env
+.env.*
+config.local.php
+
+# Logs and backups
+*.log
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
