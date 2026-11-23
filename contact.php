@@ -1,25 +1,18 @@
+
 <?php
+// BOETTCHER & SONS CONTACT FORM HANDLER
 
-// ==========================================
-// BOETTCHER & SONS CONTACT FORM
-// ==========================================
-
-// Only accept form submissions using POST.
+// Only accept form submissions.
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
     exit("Method not allowed.");
 }
 
-// Load email configuration.
+// Load the email configuration.
 require_once __DIR__ . "/config.php";
 
-
-// ==========================================
-// HELPER FUNCTION
-// ==========================================
-
-function cleanInput($value)
-{
+// Clean incoming form values.
+function cleanInput($value) {
     if (!is_string($value)) {
         return "";
     }
@@ -27,59 +20,52 @@ function cleanInput($value)
     return trim($value);
 }
 
-
-// ==========================================
-// COLLECT FORM INFORMATION
-// ==========================================
-
+// Read the form fields.
 $name = cleanInput($_POST["name"] ?? "");
 $email = cleanInput($_POST["email"] ?? "");
 $phone = cleanInput($_POST["phone"] ?? "");
 $service = cleanInput($_POST["service"] ?? "");
 $message = cleanInput($_POST["message"] ?? "");
 $preferredContact = cleanInput($_POST["preferredContact"] ?? "");
+
+// Spam prevention honeypot.
 $honeypot = cleanInput($_POST["companyWebsite"] ?? "");
 
-
-// ==========================================
-// SPAM PROTECTION
-// ==========================================
-
-// If the hidden field contains information,
-// assume the submission is spam.
 if ($honeypot !== "") {
     http_response_code(400);
     exit("Unable to process your submission.");
 }
 
-
-// ==========================================
-// VALIDATE FORM INFORMATION
-// ==========================================
-
+// Validate the submitted information.
 $errors = [];
 
-if ($name === "" || strlen($name) > 100) {
+if ($name === "" || strlen($name) > 100 ||
+    preg_match("/[\r\n]/", $name)) {
     $errors[] = "Please enter a valid name.";
 }
 
 if (
     $email === "" ||
     strlen($email) > 254 ||
-    !filter_var($email, FILTER_VALIDATE_EMAIL)
+    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+    preg_match("/[\r\n]/", $email)
 ) {
     $errors[] = "Please enter a valid email address.";
 }
 
-if (strlen($phone) > 30) {
-    $errors[] = "Please enter a shorter phone number.";
+if (
+    strlen($phone) > 30 ||
+    preg_match("/[\r\n]/", $phone)
+) {
+    $errors[] = "Please enter a valid phone number.";
 }
 
+// Match the service choices in contact.html.
 $allowedServices = [
     "Fabrication",
     "Repair",
     "Crane Work",
-    "HandRail",
+    "Handrail",
     "Other"
 ];
 
@@ -91,43 +77,33 @@ if ($message === "" || strlen($message) > 5000) {
     $errors[] = "Please enter a message under 5000 characters.";
 }
 
-$allowedContactMethods = [
-    "Email",
-    "Phone"
-];
+$allowedContactMethods = ["Email", "Phone"];
 
 if (!in_array($preferredContact, $allowedContactMethods, true)) {
     $errors[] = "Please select a valid contact method.";
 }
 
-
-// ==========================================
-// RETURN VALIDATION ERRORS
-// ==========================================
-
+// Display validation errors.
 if (!empty($errors)) {
     http_response_code(400);
 
     echo "<h1>Please check your submission</h1>";
 
     foreach ($errors as $error) {
-        echo "<p>" . htmlspecialchars($error, ENT_QUOTES, "UTF-8") . "</p>";
+        echo "<p>" .
+            htmlspecialchars($error, ENT_QUOTES, "UTF-8") .
+            "</p>";
     }
 
-    echo '<p><a href="contact.html">Return to contact form</a></p>';
-
+    echo '<p><a href="contact.html">Return to the contact form</a></p>';
     exit;
 }
 
-
-// ==========================================
-// PREPARE EMAIL
-// ==========================================
-
+// Build the email subject and message.
 $subject = "New Boettcher & Sons Website Inquiry";
 
 $emailBody =
-    "New website contact form submission\n\n" .
+    "A new website inquiry has been submitted.\n\n" .
     "Name: " . $name . "\n" .
     "Email: " . $email . "\n" .
     "Phone: " . ($phone !== "" ? $phone : "Not provided") . "\n" .
@@ -135,67 +111,33 @@ $emailBody =
     "Preferred Contact: " . $preferredContact . "\n\n" .
     "Message:\n" . $message . "\n";
 
-
-// Use a fixed business sender address.
-// Never use visitor-provided data in the From header.
+// Set email headers.
+// The visitor's email goes in Reply-To so the business
+// can respond directly to the customer.
 $headers = [
     "From" => $senderName . " <" . $senderEmail . ">",
     "Reply-To" => $email,
     "Content-Type" => "text/plain; charset=UTF-8"
 ];
 
+// Send the email using the hosting server.
+$emailSent = mail(
+    $recipientEmail,
+    $subject,
+    $emailBody,
+    $headers
+);
 
-// ==========================================
-// SEND EMAIL
-// ==========================================
-
-$emailSent = false;
-
-if ($emailMethod === "mail") {
-
-    $emailSent = mail(
-        $recipientEmail,
-        $subject,
-        $emailBody,
-        $headers
-    );
-
-}
-
-/*
-==========================================
-OPTIONAL SMTP METHOD - DISABLED
-==========================================
-
-If GoDaddy mail() is unreliable, we can switch
-to SMTP after confirming the hosting settings.
-
-SMTP will require a mail library such as PHPMailer
-and the correct SMTP credentials.
-
-We will configure that later if needed.
-
-*/
-
-
-// ==========================================
-// DISPLAY RESULT
-// ==========================================
-
+// Display the result.
 if ($emailSent) {
-
     echo "<h1>Thank you!</h1>";
     echo "<p>Your message has been submitted successfully.</p>";
-    echo '<p><a href="index.html">Return to homepage</a></p>';
-
+    echo '<p><a href="index.html">Return to the homepage</a></p>';
 } else {
-
     http_response_code(500);
 
     echo "<h1>Message could not be sent</h1>";
     echo "<p>Please contact Boettcher & Sons directly by phone or email.</p>";
-    echo '<p><a href="contact.html">Return to contact form</a></p>';
-
+    echo '<p><a href="contact.html">Return to the contact form</a></p>';
 }
-
 ?>
