@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Defines the character encoding and responsive layout for different screen sizes. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the page title and description for browsers and search engines. -->
+    <title>Contact Us | Boettcher &amp; Sons</title>
+    <meta name="description" content="Contact Boettcher & Sons about fabrication, welding repairs, and crane work.">
+
+    <!-- Links the BSC Buildings stylesheet and JavaScript file. -->
+    <link rel="stylesheet" href="BSCstyle.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Main website header containing branding and navigation. -->
+    <header class="site-header">
+
+        <!-- Header with links to both businesses -->
+        <header class="site-header">
+            <div class="header-inner">
+
+                <!-- Company branding on the left -->
+                <div class="brand-switcher">
+
+                    <!-- BSC Buildings logo, company name, and home page link. -->
+                    <a class="brand-link" href="https://bscbuildings.com/" aria-label="BSC Buildings home">
+                        <img src="assets/bsc-logo.svg" alt="" class="brand-logo">
+                        <span class="brand-name">
+                            BSC <span>Buildings</span>
+                            <small>Building solutions</small>
+                        </span>
+                    </a>
+
+                    <!-- Divider between the two company logos. -->
+                    <span class="brand-divider" aria-hidden="true"></span>
+
+                    <!-- Boettcher & Sons logo, company name, and home page link. -->
+                    <a class="brand-link" href="https://boettcherandsons.com/" aria-label="Boettcher and Sons home">
+                        <img src="assets/boettcher-logo.svg" alt="" class="brand-logo">
+                        <span class="brand-name">
+                            Boettcher <span>&amp; Sons</span>
+                            <small>Welding done right.</small>
+                        </span>
+                    </a>
+
+                </div>
+
+                <!-- Button used to open and close the mobile navigation menu. -->
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+                    <span class="menu-icon" aria-hidden="true">&#9776;</span>
+                    <span class="sr-only">Toggle navigation</span>
+                </button>
+
+                <!-- Main navigation links for the BSC Buildings website. -->
+                <nav class="main-navigation" id="main-navigation" aria-label="Main navigation">
+                    <a href="index.html" class="active">BSC Buildings</a>
+                    <a href="BSCgallery.html">Gallery</a>
+                    <a href="BSCcontact.html">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <!-- Main page content begins here. -->
+        <main>
+
+            <!-- Page banner introducing the contact page. -->
+            <section class="page-banner">
+                <div class="section-wrap">
+                    <p class="eyebrow">GET IN TOUCH</p>
+                    <h1>Contact Boettcher &amp; Sons</h1>
+                    <p>Tell us about your project, and we'll be in touch.</p>
+                </div>
+            </section>
+
+            <!-- Contact section containing company information and the contact form. -->
+            <section class="contact-page section-wrap">
+
+                <!-- Introductory information with the company's phone number and email address. -->
+                <div class="contact-form-intro">
+                    <h2>How Can We Help?</h2>
+                    <p>
+                        Select the type of work you need and provide a few details
+                        about your project.
+                    </p>
+
+                    <!-- Clickable phone number allowing visitors to call the company. -->
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:+18019721636">(801) 972-1636</a>
+                    </p>
+
+                    <!-- Clickable email address that opens the visitor's email application. -->
+                    <p>
+                        <strong>Email:</strong>
+                        <a href="mailto:sales@bscbuildings.com">
+                            sales@bscbuildings.com
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Contact form that sends submitted information to the BSC PHP processing file. -->
+                <form class="contact-form" action="BSCcontact.php" method="POST">
+
+                    <!-- Field for the visitor's full name. -->
+                    <div class="form-field">
+                        <label for="customer-name">Full Name *</label>
+                        <input type="text" id="customer-name" name="name" autocomplete="name" maxlength="100" required>
+                    </div>
+
+                    <!-- Field for the visitor's email address. -->
+                    <div class="form-field">
+                        <label for="customer-email">Email Address *</label>
+                        <input type="email" id="customer-email" name="email" autocomplete="email" maxlength="254"
+                            required>
+                    </div>
+
+                    <!-- Optional field for the visitor's phone number. -->
+                    <div class="form-field">
+                        <label for="customer-phone">Phone Number</label>
+                        <input type="tel" id="customer-phone" name="phone" autocomplete="tel" maxlength="30">
+                    </div>
+
+                    <!-- Dropdown menu allowing visitors to select their building project type. -->
+                    <div class="form-field">
+                        <label for="service-type">Type of Service *</label>
+                        <select id="service-type" name="service" required>
+                            <option value="">Choose a service</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Industrial">Industrial</option>
+                            <option value="Other">Other / Not Sure</option>
+                        </select>
+                    </div>
+
+                    <!-- Text area where visitors can describe their project or ask questions. -->
+                    <div class="form-field">
+                        <label for="project-details">Tell Us About Your Project *</label>
+                        <textarea id="project-details" name="message" rows="6" maxlength="5000" required
+                            placeholder="Describe the work you need, the equipment involved, or any questions you have."></textarea>
+                    </div>
+
+                    <!-- Dropdown menu allowing visitors to select their preferred contact method. -->
+                    <div class="form-field">
+                        <label for="contact-method">Preferred Contact Method</label>
+                        <select id="contact-method" name="preferredContact">
+                            <option value="Email">Email</option>
+                            <option value="Phone">Phone</option>
+                        </select>
+                    </div>
+
+                    <!-- Spam prevention honeypot. This hidden field helps identify automated submissions. -->
+                    <div class="form-honeypot" aria-hidden="true">
+                        <label for="company-website">Leave this field empty</label>
+                        <input type="text" id="company-website" name="companyWebsite" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- Submit button that sends the completed form to BSCcontact.php. -->
+                    <button type="submit" class="button button-primary">
+                        Send Message
+                    </button>
+
+                    <!-- Reminder asking visitors not to submit sensitive personal or payment information. -->
+                    <p class="form-disclaimer">
+                        Please don't include sensitive personal or payment information.
+                    </p>
+                </form>
+
+            </section>
+
+            <!-- Company location section containing the address and embedded Google Map. -->
+            <section class="temporary-location">
+                <div class="section-wrap temporary-location-inner">
+
+                    <!-- Displays the company's address and directions link. -->
+                    <div class="temporary-location-info">
+                        <p class="eyebrow">FIND US</p>
+                        <h2>Our Location</h2>
+
+                        <!-- Company address displayed to website visitors. -->
+                        <address>
+                            382 Van Buren Ave<br>
+                            Salt Lake City, UT 84115
+                        </address>
+
+                        <!-- Opens Google Maps with directions to the company location in a new tab. -->
+                        <a class="button button-primary"
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=382+Van+Buren+Ave%2C+Salt+Lake+City%2C+UT+84115"
+                            target="_blank" rel="noopener noreferrer">
+                            Get Directions
+                        </a>
+                    </div>
+
+                    <!-- Embedded Google Map showing the company's location. -->
+                    <div class="temporary-location-map">
+                        <iframe
+                            src="https://maps.google.com/maps?q=382%20Van%20Buren%20Ave%2C%20Salt%20Lake%20City%2C%20UT%2084115&amp;output=embed"
+                            title="Map to Boettcher & Sons temporary location" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Website footer containing company branding, navigation, and contact information. -->
+        <footer class="site-footer">
+
+            <div class="section-wrap footer-inner">
+
+                <!-- Footer company branding and company history. -->
+                <div class="footer-about">
+
+                    <!-- Footer brand link returning visitors to the BSC Buildings home page. -->
+                    <a class="footer-brand" href="index.html" aria-label="Boettcher and Sons home">
+                        <span class="footer-brand-name">
+                            BCS Buildings
+                        </span>
+
+                    </a>
+
+                    <!-- Company history and slogan displayed in the footer. -->
+                    <p>Family owned and operated since 1972.</p>
+                    <p>Building done right.</p>
+
+                </div>
+
+                <!-- Footer navigation links to the BSC Buildings pages and Boettcher & Sons website. -->
+                <div class="footer-links">
+                    <h2>Explore</h2>
+                    <a href="index.html">Home</a>
+                    <a href="BSCgallery.html">Gallery</a>
+                    <a href="BSCcontact.php">Contact</a>
+                    <a href="https://boettcherandsons.com/" aria-label="Boettcher and Sons home">Boettcher and Sons
+                        home</a>
+                </div>
+
+                <!-- Footer contact information including phone, fax, and email. -->
+                <div class="footer-contact">
+                    <h2>Contact</h2>
+
+                    <p>Phone: (801) 972-1636</p>
+                    <p>Fax: (801) 972-1670</p>
+
+                    <!-- Clickable email address for contacting BSC Buildings. -->
+                    <p>
+                        Email:
+                        <a href="mailto:sales@bscbuildings.com">
+                            sales@bscbuildings.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Copyright information with a span for displaying the current year. -->
+            <div class="footer-bottom">
+                <div class="section-wrap">
+                    <p>
+                        &copy; <span id="current-year"></span>
+                        Boettcher &amp; Sons. All rights reserved.
+                    </p>
+                </div>
+            </div>
+
+        </footer>
+
+</body>
+
+</html>

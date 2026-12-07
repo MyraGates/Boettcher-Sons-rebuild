@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 360">
+  <defs>
+    <style>
+      .cls-1 {
+        filter: url(#drop-shadow-1);
+      }
+
+      .cls-2 {
+        font-size: 50.09px;
+      }
+
+      .cls-2, .cls-3, .cls-4 {
+        fill: #2e3192;
+      }
+
+      .cls-2, .cls-4 {
+        font-family: CascadiaMono-Roman, 'Cascadia Mono';
+        font-variation-settings: 'wght' 400;
+      }
+
+      .cls-3, .cls-5 {
+        stroke: #231f20;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-5 {
+        fill: none;
+      }
+
+      .cls-4 {
+        filter: url(#drop-shadow-2);
+        font-size: 36px;
+      }
+    </style>
+    <filter id="drop-shadow-1" x="85.8" y="126.36" width="218.88" height="131.76" filterUnits="userSpaceOnUse">
+      <feOffset dx="7" dy="7"/>
+      <feGaussianBlur result="blur" stdDeviation="5"/>
+      <feFlood flood-color="#2e3192" flood-opacity=".5"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-2" filterUnits="userSpaceOnUse">
+      <feOffset dx="7" dy="7"/>
+      <feGaussianBlur result="blur-2" stdDeviation="5"/>
+      <feFlood flood-color="#2e3192" flood-opacity=".75"/>
+      <feComposite in2="blur-2" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g class="cls-1">
+    <path class="cls-3" d="M188.3,135.03l-93.84,58.49v42.09h4.4l-.06-27.3,18.72-.32,13.03-.21.35,27.83h3.53l-.18-39.1,107.8.17.35,38.93h3.34l-.35-27.3,17.43.29,14.97.25v26.77h4.23v-42.09l-93.74-58.49ZM130.86,204.08l-16.65.45-14.18.37-2.46.07v-9.87l33.29-20.07v29.06ZM242.88,193.69h-107.97v-21.31l2.01-1.23,51.8-31.71,54.16,32.94v21.31ZM279.34,204.96h-33.64l.48-20.45.22-9.49,32.94,20.07v9.87Z"/>
+    <polygon class="cls-5" points="130.86 175.02 130.86 204.08 114.21 204.53 100.03 204.89 97.57 204.96 97.57 195.09 130.86 175.02"/>
+    <polygon class="cls-5" points="242.88 172.37 242.88 193.69 134.91 193.69 134.91 172.37 136.92 171.14 188.72 139.43 242.88 172.37"/>
+    <polygon class="cls-5" points="279.34 195.09 279.34 204.96 245.7 204.96 246.18 184.51 246.4 175.02 279.34 195.09"/>
+    <polygon class="cls-5" points="130.86 175.02 130.86 204.08 114.21 204.53 100.03 204.89 97.57 204.96 97.57 195.09 130.86 175.02"/>
+    <polygon class="cls-5" points="242.88 172.37 242.88 193.69 134.91 193.69 134.91 172.37 136.92 171.14 188.72 139.43 242.88 172.37"/>
+    <polygon class="cls-5" points="279.34 195.09 279.34 204.96 245.7 204.96 246.18 184.51 246.4 175.02 279.34 195.09"/>
+  </g>
+  <text class="cls-2" transform="translate(144.23 234.68)"><tspan x="0" y="0">BSC</tspan></text>
+  <text class="cls-4" transform="translate(93.57 266.08)"><tspan x="0" y="0">Buildings</tspan></text>
+</svg>
